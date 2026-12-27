@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipPlay — Katalog Anime, Drama, Manga & Light Novel</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-mark">FP</span>
+                <span>Flip<span class="brand-accent">Play</span></span>
+            </a>
+
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a class="nav-link active" href="index.html">Katalog</a>
+                <button type="button" class="nav-link hidden" id="my-collection-menu">Koleksi Saya</button>
+                <a class="nav-link studio-link hidden" id="creator-studio-menu" href="studio.html">
+                    ✦ Creator Studio
+                </a>
+            </nav>
+
+            <div class="nav-actions">
+                <div id="guest-actions" class="nav-actions">
+                    <a class="btn btn-ghost btn-sm" href="login.html">Login</a>
+                    <a class="btn btn-primary btn-sm" href="register.html">Register</a>
+                </div>
+                <div id="auth-actions" class="nav-actions hidden">
+                    <span class="user-pill">
+                        <span id="nav-user-name">Pengguna</span>
+                        <span id="nav-user-role" class="role-badge user">user</span>
+                    </span>
+                    <button type="button" class="btn btn-ghost btn-sm" id="check-session-btn" title="Cek endpoint protected /api/auth/me">
+                        Cek Sesi
+                    </button>
+                    <button type="button" class="btn btn-danger btn-sm" id="logout-btn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div>
+                <span class="hero-eyebrow">Modul 6 • Integrasi Frontend & REST API</span>
+                <h1>Temukan Konten Favoritmu di FlipPlay</h1>
+                <p>
+                    Jelajahi katalog anime, drama, manga, dan light novel langsung dari Laravel REST API
+                    dengan autentikasi JWT, role-based UI, dan upload cover melalui FormData.
+                </p>
+            </div>
+            <div class="hero-actions">
+                <span class="user-pill" id="catalog-count">Memuat...</span>
+            </div>
+        </section>
+
+        <div id="home-banner" class="alert hidden" role="status"></div>
+
+        <form id="filter-form" class="filter-bar" aria-label="Filter katalog">
+            <div class="search-input-wrap">
+                <input
+                    id="filter-search"
+                    type="text"
+                    class="input"
+                    placeholder="Cari judul (mis. Frieren, Vinland...)"
+                >
+            </div>
+            <select id="filter-type" class="select" aria-label="Filter tipe media">
+                <option value="">Semua Tipe</option>
+                <option value="anime">Anime</option>
+                <option value="drama">Drama</option>
+                <option value="manga">Manga</option>
+                <option value="light_novel">Light Novel</option>
+            </select>
+            <select id="filter-status" class="select" aria-label="Filter status">
+                <option value="">Semua Status</option>
+                <option value="finished">Selesai</option>
+                <option value="current">Ongoing</option>
+                <option value="upcoming">Mendatang</option>
+            </select>
+            <div style="display: flex; gap: 8px;">
+                <button type="submit" class="btn btn-primary">Filter</button>
+                <button type="button" id="reset-filter-btn" class="btn btn-ghost">Reset</button>
+            </div>
+        </form>
+
+        <section aria-live="polite">
+            <div id="catalog-state" class="state-box">
+                <span class="spinner spinner-lg" aria-hidden="true"></span>
+                <span>Memuat katalog FlipPlay dari API...</span>
+            </div>
+            <div id="media-grid" class="media-grid"></div>
+            <div id="pagination" class="pagination"></div>
+        </section>
+    </main>
+
+    <!-- Modal Detail Media -->
+    <div id="detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="detail-modal-title">Detail Konten</h2>
+                <button type="button" class="btn btn-ghost btn-sm" id="close-detail-modal">Tutup</button>
+            </div>
+            <div class="modal-body" id="detail-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Modal Koleksi Saya (Protected) -->
+    <div id="collection-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="collection-modal-title">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="collection-modal-title">Koleksi Saya</h2>
+                <button type="button" class="btn btn-ghost btn-sm" id="close-collection-modal">Tutup</button>
+            </div>
+            <div class="modal-body" id="collection-modal-body"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            FlipPlay Frontend • Terhubung ke <code id="api-url-label">http://127.0.0.1:8000/api</code>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

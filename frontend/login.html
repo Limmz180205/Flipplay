@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — FlipPlay</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-mark">FP</span>
+                <span>Flip<span class="brand-accent">Play</span></span>
+            </a>
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a class="nav-link" href="index.html">Katalog</a>
+                <a class="nav-link studio-link hidden" id="creator-studio-menu" href="studio.html">
+                    ✦ Creator Studio
+                </a>
+            </nav>
+            <div class="nav-actions">
+                <div id="guest-actions" class="nav-actions">
+                    <a class="btn btn-primary btn-sm" href="register.html">Register</a>
+                </div>
+                <div id="auth-actions" class="nav-actions hidden">
+                    <span class="user-pill">
+                        <span id="nav-user-name">Pengguna</span>
+                        <span id="nav-user-role" class="role-badge user">user</span>
+                    </span>
+                    <button type="button" class="btn btn-danger btn-sm" id="logout-btn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="auth-page">
+        <section class="auth-card">
+            <h1>Masuk ke FlipPlay</h1>
+            <p class="auth-subtitle">Gunakan akun kamu untuk menyimpan koleksi atau mengelola Creator Studio.</p>
+
+            <div id="auth-banner" class="alert hidden" role="alert"></div>
+
+            <form id="login-form" novalidate>
+                <div class="form-group">
+                    <label class="form-label" for="login-email">Email</label>
+                    <input
+                        id="login-email"
+                        name="email"
+                        type="email"
+                        class="input"
+                        placeholder="contoh@flipplay.test"
+                        autocomplete="email"
+                    >
+                    <span class="field-error" data-error-for="email"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="login-password">Password</label>
+                    <input
+                        id="login-password"
+                        name="password"
+                        type="password"
+                        class="input"
+                        placeholder="Masukkan password"
+                        autocomplete="current-password"
+                    >
+                    <span class="field-error" data-error-for="password"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+            </form>
+
+            <p class="auth-footer">
+                Belum punya akun? <a href="register.html">Daftar sekarang</a>
+            </p>
+
+            <div class="demo-accounts">
+                <p class="demo-accounts-title">Isi Cepat Akun Demo (password123)</p>
+                <div class="demo-grid">
+                    <button
+                        type="button"
+                        class="demo-btn"
+                        data-demo-email="user@flipplay.test"
+                        data-demo-password="password123"
+                    >
+                        <strong>Role: user</strong>
+                        <span>user@flipplay.test</span>
+                    </button>
+                    <button
+                        type="button"
+                        class="demo-btn"
+                        data-demo-email="creator@flipplay.test"
+                        data-demo-password="password123"
+                    >
+                        <strong>Role: creator</strong>
+                        <span>creator@flipplay.test</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Studio — FlipPlay</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-mark">FP</span>
+                <span>Flip<span class="brand-accent">Play</span></span>
+            </a>
+
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a class="nav-link" href="index.html">Katalog</a>
+                <a class="nav-link studio-link active hidden" id="creator-studio-menu" href="studio.html">
+                    ✦ Creator Studio
+                </a>
+            </nav>
+
+            <div class="nav-actions">
+                <div id="guest-actions" class="nav-actions">
+                    <a class="btn btn-ghost btn-sm" href="login.html">Login</a>
+                </div>
+                <div id="auth-actions" class="nav-actions hidden">
+                    <span class="user-pill">
+                        <span id="nav-user-name">Creator</span>
+                        <span id="nav-user-role" class="role-badge creator">creator</span>
+                    </span>
+                    <button type="button" class="btn btn-ghost btn-sm" id="verify-session-btn" title="Cek endpoint protected /api/auth/me">
+                        Cek Sesi
+                    </button>
+                    <button type="button" class="btn btn-danger btn-sm" id="logout-btn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="page-header">
+            <div>
+                <h1>Creator Studio</h1>
+                <p>Kelola konten milikmu, unggah cover melalui <code>FormData</code>, dan publikasikan ke katalog FlipPlay.</p>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <span class="user-pill" id="studio-count">Memuat...</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="refresh-studio-btn">↻ Muat Ulang</button>
+                <a href="index.html" class="btn btn-ghost btn-sm">Lihat Halaman Utama →</a>
+            </div>
+        </section>
+
+        <div id="studio-banner" class="alert hidden" role="alert"></div>
+
+        <section class="studio-layout">
+            <!-- Form Tambah / Edit Konten -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 id="studio-form-title">Tambah Konten Baru</h2>
+                </div>
+
+                <div id="studio-form-banner" class="alert hidden" role="alert"></div>
+
+                <!-- novalidate agar submit data tidak valid langsung menguji validasi 422 backend per field -->
+                <form id="studio-form" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="field-title">Judul Konten *</label>
+                        <input id="field-title" name="title" type="text" class="input" placeholder="Mis. Solo Leveling">
+                        <span class="field-error" data-error-for="title"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="field-type">Tipe *</label>
+                            <select id="field-type" name="type" class="select">
+                                <option value="anime">Anime</option>
+                                <option value="drama">Drama</option>
+                                <option value="manga">Manga</option>
+                                <option value="light_novel">Light Novel</option>
+                            </select>
+                            <span class="field-error" data-error-for="type"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="field-status">Status *</label>
+                            <select id="field-status" name="status" class="select">
+                                <option value="finished">Selesai</option>
+                                <option value="current">Ongoing</option>
+                                <option value="upcoming">Mendatang</option>
+                            </select>
+                            <span class="field-error" data-error-for="status"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="field-year">Tahun Rilis *</label>
+                            <input id="field-year" name="year" type="number" class="input" placeholder="2024">
+                            <span class="field-error" data-error-for="year"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="field-score">Skor (0–10) *</label>
+                            <input id="field-score" name="score" type="number" step="0.1" class="input" placeholder="8.5">
+                            <span class="field-error" data-error-for="score"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="field-total-units">Jumlah Ep/Ch/Vol *</label>
+                            <input id="field-total-units" name="total_units" type="number" class="input" placeholder="12">
+                            <span class="field-error" data-error-for="total_units"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="field-creator">Studio / Kreator</label>
+                            <input id="field-creator" name="creator" type="text" class="input" placeholder="Opsional">
+                            <span class="field-error" data-error-for="creator"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="field-genres">Genre (pisahkan koma) *</label>
+                        <input id="field-genres" name="genres" type="text" class="input" placeholder="Action, Fantasy, Adventure">
+                        <span class="form-hint">Contoh: Action, Drama, Fantasy</span>
+                        <span class="field-error" data-error-for="genres"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="field-cover">Cover Gambar (FormData)</label>
+                        <input
+                            id="field-cover"
+                            name="cover"
+                            type="file"
+                            class="input"
+                            accept="image/jpeg,image/png,image/webp"
+                        >
+                        <span class="form-hint">Opsional. Format jpg, jpeg, png, atau webp. Maksimal 2 MB.</span>
+                        <span class="field-error" data-error-for="cover"></span>
+                        <div id="cover-preview" class="cover-preview">
+                            Pratinjau gambar cover akan tampil di sini
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="studio-submit-btn" class="btn btn-accent btn-block">
+                            Simpan Konten
+                        </button>
+                        <button type="button" id="cancel-edit-btn" class="btn btn-ghost hidden">
+                            Batal
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Daftar Konten Creator -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Konten Milik Saya</h2>
+                </div>
+
+                <div id="studio-list-state" class="state-box">
+                    <span class="spinner spinner-lg" aria-hidden="true"></span>
+                    <span>Memuat konten milikmu...</span>
+                </div>
+
+                <div id="studio-list" class="studio-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            FlipPlay Creator Studio • Terhubung ke <code id="api-url-label">http://127.0.0.1:8000/api</code>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/studio.js"></script>
+</body>
+</html>
